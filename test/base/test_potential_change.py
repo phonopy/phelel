@@ -74,13 +74,13 @@ def test_multiply_by_phase_rust_rejects_wrong_input():
 def test_multiply_by_phase_rust_rejects_the_same_array_twice():
     """Passing the same array as phi and phase stops before computing.
 
-    rust-numpy refuses to borrow the array mutably while it is borrowed, and
-    the extraction of the arguments panics.
+    rust-numpy refuses to borrow the array while it is borrowed mutably, and
+    the extraction of the arguments raises TypeError.
 
     """
     phi = _random_complex((4, 6), seed=1)
     phi_original = phi.copy()
-    with pytest.raises(BaseException, match="AlreadyBorrowed"):
+    with pytest.raises(TypeError, match="already borrowed"):
         phonors.multiply_by_phase(phi, phi)
     np.testing.assert_array_equal(phi, phi_original)
 
